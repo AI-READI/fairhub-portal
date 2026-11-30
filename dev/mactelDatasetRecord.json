@@ -162,7 +162,10 @@
       "publisher": {
         "publisherName": "FAIRhub"
       },
-      "size": ["15.9 GB", "1448 files"],
+      "size": [
+        "15.9 GB",
+        "1448 files"
+      ],
       "fundingReference": [
         {
           "funderName": "National Institutes of Health",
@@ -714,7 +717,6 @@
                   "directoryType": "device",
                   "directoryDescription": "This directory contains OCTA en face data collected from the Maestro2 device, manufactured by Topcon."
                 },
-
                 {
                   "directoryName": "topcon_triton",
                   "directoryType": "device",
@@ -960,7 +962,6 @@
               ]
             }
           ],
-
           "metadataFileList": [
             {
               "metadataFileName": "manifest.tsv",
@@ -992,8 +993,12 @@
             }
           ],
           "relatedTerm": [
-            { "relatedTermValue": "smartwatch" },
-            { "relatedTermValue": "activity monitoring" }
+            {
+              "relatedTermValue": "smartwatch"
+            },
+            {
+              "relatedTermValue": "activity monitoring"
+            }
           ],
           "relatedStandard": [
             {
@@ -1290,5 +1295,5 @@
     "parent": null,
     "child": null
   },
-  "created_at": "1796040000"
+  "created_at": "1796040001"
 }

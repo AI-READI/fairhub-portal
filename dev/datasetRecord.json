@@ -213,8 +213,12 @@
         "studyType": "Observational",
         "isPatientRegistry": "No",
         "designInfo": {
-          "designObservationalModelList": ["Cohort"],
-          "designTimePerspectiveList": ["Cross-sectional"]
+          "designObservationalModelList": [
+            "Cohort"
+          ],
+          "designTimePerspectiveList": [
+            "Cross-sectional"
+          ]
         },
         "bioSpec": {
           "bioSpecRetention": "Samples With DNA",
@@ -230,22 +234,30 @@
           {
             "armGroupLabel": "Healthy",
             "armGroupDescription": "Participants who do not have Type 1 or Type 2 Diabetes",
-            "armGroupInterventionList": ["AI-READI protocol"]
+            "armGroupInterventionList": [
+              "AI-READI protocol"
+            ]
           },
           {
             "armGroupLabel": "Pre-diabetes/Lifestyle Controlled",
             "armGroupDescription": "Participants with pre-Type 2 Diabetes and those with Type 2 Diabetes whose blood sugar is controlled by lifesyle adjustments",
-            "armGroupInterventionList": ["AI-READI protocol"]
+            "armGroupInterventionList": [
+              "AI-READI protocol"
+            ]
           },
           {
             "armGroupLabel": "Oral Medication and/or Non-insulin-injectable Medication Controlled",
             "armGroupDescription": "Participants with Type 2 Diabetes whose blood sugar is controlled by oral or injectable medications other than insulin",
-            "armGroupInterventionList": ["AI-READI protocol"]
+            "armGroupInterventionList": [
+              "AI-READI protocol"
+            ]
           },
           {
             "armGroupLabel": "Insulin Dependent",
             "armGroupDescription": "Participants with Type 2 Diabetes whose blood sugar is controlled by insulin",
-            "armGroupInterventionList": ["AI-READI protocol"]
+            "armGroupInterventionList": [
+              "AI-READI protocol"
+            ]
           }
         ],
         "interventionList": [
@@ -837,7 +849,10 @@
       "publisher": {
         "publisherName": "FAIRhub"
       },
-      "size": ["8.28 TB", "704822 files"],
+      "size": [
+        "8.28 TB",
+        "704822 files"
+      ],
       "fundingReference": [
         {
           "funderName": "National Institutes of Health",
