@@ -35,7 +35,7 @@
       "publicationYear": "2026",
       "date": [
         {
-          "dateValue": "2026-11-28",
+          "dateValue": "2026-11-30",
           "dateType": "Available",
           "dateInformation": "Date dataset made available on FAIRhub"
         },
@@ -1290,5 +1290,5 @@
     "parent": null,
     "child": null
   },
-  "created_at": "1795867200"
+  "created_at": "1796040000"
 }
