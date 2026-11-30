@@ -27,12 +27,12 @@ const tabs = reactive([
     shownInMacTel: false,
     shownInMini: true,
   },
-  {
-    label: "Study Dashboard",
-    shown: false,
-    shownInMacTel: false,
-    shownInMini: false,
-  },
+  // {
+  //   label: "Study Dashboard",
+  //   shown: false,
+  //   shownInMacTel: false,
+  //   shownInMini: false,
+  // },
   {
     label: "Study Metadata",
     shown: false,
@@ -601,24 +601,24 @@ const onTabChange = () => {
                 "
               />
             </div>
+<!--hide the study dashboard temporarily-->
+<!--            <div-->
+<!--              v-if="-->
+<!--                tabs.find((tab) => tab.label === 'Study Dashboard')?.shown &&-->
+<!--                !isMiniDataset-->
+<!--              "-->
+<!--            >-->
+<!--              <n-flex vertical>-->
+<!--                <n-alert title="Info" type="info">-->
+<!--                  <p class="text-md text-black">-->
+<!--                    This page provides a visual overview of participant-->
+<!--                    recruitment and survey completion for the study.-->
+<!--                  </p>-->
+<!--                </n-alert>-->
 
-            <div
-              v-if="
-                tabs.find((tab) => tab.label === 'Study Dashboard')?.shown &&
-                !isMiniDataset
-              "
-            >
-              <n-flex vertical>
-                <n-alert title="Info" type="info">
-                  <p class="text-md text-black">
-                    This page provides a visual overview of participant
-                    recruitment and survey completion for the study.
-                  </p>
-                </n-alert>
-
-                <DashboardView :study-id="studyId" />
-              </n-flex>
-            </div>
+<!--                <DashboardView :study-id="studyId" />-->
+<!--              </n-flex>-->
+<!--            </div>-->
 
             <div
               v-if="tabs.find((tab) => tab.label === 'Study Metadata')?.shown"
