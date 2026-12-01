@@ -2,6 +2,7 @@
 
 export default defineNuxtConfig({
   alias: {},
+
   app: {
     head: {
       title: "FAIRhub Data Portal",
@@ -24,6 +25,16 @@ export default defineNuxtConfig({
     },
     layoutTransition: { name: "layout", mode: "out-in" },
     pageTransition: { name: "page", mode: "out-in" },
+  },
+
+  build: {
+    // Force ESM builds of naive-ui deps during SSR (vueuc ships CJS as "main")
+    transpile: [
+      "naive-ui",
+      "vueuc",
+      "@css-render/vue3-ssr",
+      "@juggle/resize-observer",
+    ],
   },
 
   css: [
@@ -195,4 +206,6 @@ export default defineNuxtConfig({
   sitemap: {
     sources: ["/api/__sitemap__/urls"],
   },
+
+  compatibilityDate: "2026-11-09",
 });

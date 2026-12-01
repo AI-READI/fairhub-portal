@@ -47,5 +47,8 @@ export default defineEventHandler(async (_event) => {
     datasets.push(item);
   }
 
+  // Return datasets in ascending order of their published id (e.g. 4, 5, 6)
+  datasets.sort((a, b) => Number(a.id) - Number(b.id));
+
   return datasets;
 });

@@ -138,9 +138,11 @@ const formatSize = (size: number) => {
             >
               <n-image
                 :src="
-                  dataset?.id === '4'
+                  dataset?.data?.mini
                     ? 'https://raw.githubusercontent.com/AI-READI/AI-READI-logo/main/logo/png/mini.png'
-                    : 'https://raw.githubusercontent.com/AI-READI/AI-READI-logo/main/logo/png/option2.png'
+                    : dataset?.id === '6'
+                      ? 'https://raw.githubusercontent.com/AI-READI/AI-READI-logo/main/logo/png/mactel.png'
+                      : 'https://raw.githubusercontent.com/AI-READI/AI-READI-logo/main/logo/png/option2.png'
                 "
                 :alt="dataset.title"
                 class="h-auto w-32 self-center rounded-xl"
@@ -162,6 +164,14 @@ const formatSize = (size: number) => {
                       </n-tag>
 
                       <n-tag
+                        v-if="dataset.data.mactel"
+                        type="success"
+                        :bordered="false"
+                      >
+                        Version 1.0.0
+                      </n-tag>
+
+                      <n-tag
                         v-if="dataset.data.mini"
                         type="warning"
                         :bordered="false"
@@ -170,7 +180,7 @@ const formatSize = (size: number) => {
                       </n-tag>
 
                       <n-tag
-                        v-if="dataset?.id !== '4'"
+                        v-if="dataset?.id !== '4' && dataset?.id !== '6'"
                         type="success"
                         :bordered="false"
                       >
