@@ -15,8 +15,7 @@ const storage = ref<BlobStorageCredentials>({
   accountName: "",
   containerName: "",
   expirationDate: new Date(),
-  sasToken:
-    "",
+  sasToken: "",
 });
 
 const { requestid } = route.query as { requestid: string };
@@ -69,7 +68,8 @@ const rules: FormRules = {
       trigger: "input",
     },
     {
-      message: "SAS Token format is not valid. It must be a valid Azure SAS Token, with the only the permission write and an expiration of at least 2 weeks from today.",
+      message:
+        "SAS Token format is not valid. It must be a valid Azure SAS Token, authorized with read, add, create, write and list permissions, and an expiration of at least 2 weeks from today.",
       trigger: ["input", "blur"],
       validator: validSasToken,
     },
@@ -201,22 +201,20 @@ const testStorageAccount = async (e: MouseEvent) => {
 
     await updateDownloadRequest(accountName, containerName, sasToken);
     await navigateTo(`/datasets/${dataset.value?.id}/access/submitted`);
-
-  } catch(error) {
+  } catch (error) {
     console.error(error);
     throw new Error("Error testing upload or updating record");
   }
-
 };
 
 function validSasToken(rule: FormItemRule, token: string): boolean {
   const tokenObj = stringToKeyValuePairs(token, "&", "=");
-  const permission = tokenObj.sp.includes("w");
+  const permission = tokenObj.sp.includes("racwl");
   const startDate = new Date(tokenObj.st);
   const expirationDate = new Date(tokenObj.se);
   const currentDate = new Date();
   const twoWeeksFromNow = new Date(currentDate);
-  twoWeeksFromNow.setDate(currentDate.getDate() + 14)
+  twoWeeksFromNow.setDate(currentDate.getDate() + 14);
 
   return (
     token.length > 100 &&
@@ -229,18 +227,14 @@ function validSasToken(rule: FormItemRule, token: string): boolean {
   );
 }
 
-const validToken = computed(
-  () => !isValidToken.value
-);
+const validToken = computed(() => !isValidToken.value);
 
 const handleTryAgain = () => {
   isValidToken.value = true;
 };
 
 const handleSaveAndReturn = async () => {
-  await navigateTo(
-    `/requests`,
-  );
+  await navigateTo(`/requests`);
 };
 </script>
 
@@ -276,16 +270,15 @@ const handleSaveAndReturn = async () => {
 
             <p>
               Due to the size of the AI-READI dataset and the time it can take
-              to download, we require researchers 
+              to download, we require researchers
               <NuxtLink
-                      to="https://docs.aireadi.org/docs/2/preliminary/azure_storage/azure"
-                      >set up an Azure account</NuxtLink
-                    >
-              , or
-              use their institution's Azure subscription, to create an Azure
-              Storage Account and provide a container and SAS Token to receive
-              the AI-READI dataset. Please provide the details below and your
-              dataset will be uploaded to the provided container once the
+                to="https://docs.aireadi.org/docs/2/preliminary/azure_storage/azure"
+                >set up an Azure account</NuxtLink
+              >
+              , or use their institution's Azure subscription, to create an
+              Azure Storage Account and provide a container and SAS Token to
+              receive the AI-READI dataset. Please provide the details below and
+              your dataset will be uploaded to the provided container once the
               request is processed.
             </p>
 
@@ -330,38 +323,35 @@ const handleSaveAndReturn = async () => {
               </n-form-item>
 
               <n-space>
-              <n-form-item>
-                <n-button
-                  strong
-                  primary
-                  type="info"
-                  @click="testStorageAccount"
-                >
-                  Test upload
-                </n-button>
-              </n-form-item>
+                <n-form-item>
+                  <n-button
+                    strong
+                    primary
+                    type="info"
+                    @click="testStorageAccount"
+                  >
+                    Test upload
+                  </n-button>
+                </n-form-item>
 
-              <n-form-item>
-                <n-button
-                  tertiary
-                  @click="handleSaveAndReturn"
-                >
-                  Save and return later
-                </n-button>
-              </n-form-item>
+                <n-form-item>
+                  <n-button tertiary @click="handleSaveAndReturn">
+                    Save and return later
+                  </n-button>
+                </n-form-item>
               </n-space>
             </n-form>
 
-             <n-modal
-                v-model:show="validToken"
-                style="width: 800px"
-                :mask-closable="true"
-                preset="dialog"
-                positive-text="Try again"
-                negative-text="Save and return later"
-                @positive-click="handleTryAgain"
-                @negative-click="handleSaveAndReturn"
-              >
+            <n-modal
+              v-model:show="validToken"
+              style="width: 800px"
+              :mask-closable="true"
+              preset="dialog"
+              positive-text="Try again"
+              negative-text="Save and return later"
+              @positive-click="handleTryAgain"
+              @negative-click="handleSaveAndReturn"
+            >
               <n-card
                 style="width: 100%"
                 title="Azure Storage Container Error"
@@ -371,21 +361,31 @@ const handleSaveAndReturn = async () => {
                 aria-modal="true"
               >
                 <p>
-                  Unfortunately something went wrong. Please ensure that you provide
-                  the following items:
+                  Unfortunately something went wrong. Please ensure that you
+                  provide the following items:
                 </p>
 
                 <ol>
-                  <li>Name of the storage account. This will be the
-                  plain text name of the account, not the endpoint URL. </li>
+                  <li>
+                    Name of the storage account. This will be the plain text
+                    name of the account, not the endpoint URL.
+                  </li>
 
-                  <li>Name of the container. </li>
-                  
-                  <li>Shared Access Token Blob SAS token NOT the Blob SAS
-                  URL. This is not the URL but <i>"the query string that includes all
-                  of the information required to authenticate the SAS."</i> It needs to
-                  specify the “Write” permission. It will be in the following format:
-                  <code>sp=w&st=2025-04-22T16:35:55Z&se=2025-04-23T00:35:55Z&spr=https&sv=2024-11-04&sr=c&sig=bH...REDACTED...D</code></li>
+                  <li>Name of the container.</li>
+
+                  <li>
+                    Shared Access Token Blob SAS token NOT the Blob SAS URL.
+                    This is not the URL but
+                    <i
+                      >"the query string that includes all of the information
+                      required to authenticate the SAS."</i
+                    >
+                    It needs to specify the "Read", "Add", "Create", “Write”,
+                    and "List" permissions. It will be in the following format:
+                    <code>
+                      sp=racwl&st=2025-04-22T16:35:55Z&se=2025-04-23T00:35:55Z&spr=https&sv=2024-11-04&sr=c&sig=bH...REDACTED...D
+                    </code>
+                  </li>
                 </ol>
               </n-card>
             </n-modal>
