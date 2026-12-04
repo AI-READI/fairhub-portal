@@ -209,7 +209,8 @@ const testStorageAccount = async (e: MouseEvent) => {
 
 function validSasToken(rule: FormItemRule, token: string): boolean {
   const tokenObj = stringToKeyValuePairs(token, "&", "=");
-  const permission = tokenObj.sp.includes("racwl");
+  const requiredChars = ["w", "r", "l"];
+  const permission = requiredChars.every(char => tokenObj.sp.includes(char));
   const startDate = new Date(tokenObj.st);
   const expirationDate = new Date(tokenObj.se);
   const currentDate = new Date();
