@@ -114,7 +114,7 @@ if (error.value) {
                   "Read" and "List" permissions similar to the format below. See
                   our
                   <NuxtLink
-                    to="https://docs.aireadi.org/docs/3/preliminary/azure_storage/azure-token"
+                    to="https://docs.aireadi.org/docs/4/preliminary/azure_storage/azure-token"
                     target="_blank"
                     >Azure Blob Storage documentation</NuxtLink
                   >
@@ -201,7 +201,7 @@ if (error.value) {
                   "Read" and "List" permissions similar to the format below. See
                   our
                   <NuxtLink
-                    to="https://docs.aireadi.org/docs/3/preliminary/azure_storage/azure-token"
+                    to="https://docs.aireadi.org/docs/4/preliminary/azure_storage/azure-token"
                     target="_blank"
                     >Azure Blob Storage documentation</NuxtLink
                   >

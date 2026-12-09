@@ -175,7 +175,7 @@ const allAccepted = computed(
               </p>
 
               <NuxtLink
-                to="https://docs.aireadi.org/docs/1/preliminary/training"
+                to="https://docs.aireadi.org/docs/4/preliminary/training"
                 external
                 target="_blank"
               >
