@@ -480,14 +480,26 @@ const onTabChange = () => {
             </n-button>
           </NuxtLink>
         </n-flex>
-      </n-flex>
 
+      </n-flex>
+      
       <n-image
-        :src="datasetLogoSrc"
-        :alt="dataset?.title"
-        class="mb-3 size-32 h-32 w-32 rounded-lg sm:mb-0"
-        object-fit="contain"
+      :src="datasetLogoSrc"
+      :alt="dataset?.title"
+      class="mb-3 size-32 h-32 w-32 rounded-lg sm:mb-0"
+      object-fit="contain"
       />
+    </div>
+    <div
+      class="mx-auto mt-10 flex w-full max-w-screen-xl flex-col-reverse items-center justify-between px-3 sm:flex-row"
+    >
+      <n-flex>
+        <n-alert type="warning" class="my-3 mr-3">
+          <p>Dear AI-READI requestors: we are pausing the processing of requests Beginning 5:00 PM PT on 18th Dec 2026. We will promptly resume processing at 8:00 AM PT on 31st Dec 2026. You will still be able to submit requests during this time but please be aware of this pause when setting the expiry date of your download credentials; if your provided credentials have expired when we return we will be unable to process your request in a timely fashion. In the event that your credentials expire we will contact you via email to refresh them once we return. Best wishes for the New Year.</p>
+          <p>Sincerely,</p>
+          <p>The AI-READI Team</p>
+        </n-alert>
+      </n-flex>
     </div>
 
     <div class="mx-auto w-full max-w-screen-xl px-3 py-2">
