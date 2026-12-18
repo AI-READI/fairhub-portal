@@ -481,7 +481,7 @@ const onTabChange = () => {
           </NuxtLink>
         </n-flex>
       </n-flex>
-      
+
       <n-image
         :src="datasetLogoSrc"
         :alt="dataset?.title"
