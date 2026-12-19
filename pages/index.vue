@@ -127,6 +127,17 @@ const formatSize = (size: number) => {
         class="dataset-banner mx-auto flex h-full w-full max-w-screen-xl flex-col px-3 pb-5"
       >
         <div class="flex flex-col space-y-6">
+          <div
+            class="flex h-full w-full flex-col items-start space-y-5 sm:flex-row sm:space-x-5 sm:space-y-0"
+          >
+            <n-flex>
+              <n-alert type="warning" class="my-3 mr-3">
+                <p>Dear AI-READI requestors: we are pausing the processing of requests Beginning 5:00 PM PT on 18th Dec 2026. We will promptly resume processing at 8:00 AM PT on 31st Dec 2026. You will still be able to submit requests during this time but please be aware of this pause when setting the expiry date of your download credentials; if your provided credentials have expired when we return we will be unable to process your request in a timely fashion. In the event that your credentials expire we will contact you via email to refresh them once we return. Best wishes for the New Year.</p>
+                <p>Sincerely,</p>
+                <p>The AI-READI Team</p>
+              </n-alert>
+            </n-flex>
+          </div>
           <NuxtLink
             v-for="dataset in datasets"
             :key="dataset.id"
